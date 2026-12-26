@@ -9,6 +9,8 @@ npm run dev
 
 http://localhost:3000
 
+Сайт: https://unurjargal-portfolio-en.vercel.app
+
 ## Мэдээллээ засах
 
 Бүх мэдээлэл нэг файлд байна: `config/portfolio-config.tsx`
