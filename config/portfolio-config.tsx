@@ -202,6 +202,17 @@ const allContactInfo: ContactItem[] = [
 export const contactInfo = allContactInfo.filter((item) => item.value);
 
 // =============================================================================
+// EMAILJS CONFIGURATION
+// =============================================================================
+// EmailJS дээр Service ID, Template ID хоёрыг яг эдгээр нэрээр хадгална.
+// Public Key-г .env.local файлд бичнэ (README-г үзнэ үү).
+export const emailConfig = {
+  serviceId: "unur-portfolio",
+  templateId: "unur-portfolio",
+  publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "",
+};
+
+// =============================================================================
 // HERO CONFIGURATION
 // =============================================================================
 export const heroConfig = {

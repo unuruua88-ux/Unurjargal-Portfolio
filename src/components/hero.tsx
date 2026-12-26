@@ -69,11 +69,10 @@ export default function Hero() {
               View My Projects <ArrowRight className="size-4" aria-hidden />
             </a>
             <a
-              href={personalInfo.resumeUrl}
-              download={`${personalInfo.name}-Resume.pdf`}
+              href="#contact"
               className="rounded-full border border-cyan-500/50 px-6 py-3 text-sm font-semibold text-cyan-400 transition hover:bg-cyan-500/10"
             >
-              Download CV
+              Contact Me
             </a>
           </div>
           <div className="mt-6 flex gap-3"><SocialIcons /></div>

@@ -109,10 +109,9 @@ export default function About() {
           <button
             type="button"
             onClick={downloadResume}
-            aria-label="Download CV"
-            className="grid size-14 place-items-center rounded-2xl border border-cyan-500/40 bg-purple-950/50 text-cyan-400 transition hover:text-white"
+            className="flex items-center gap-3 rounded-2xl border px-6 py-3 font-semibold border-cyan-500/40 bg-purple-950/50 text-white transition hover:border-cyan-400"
           >
-            <Download className="size-6" aria-hidden />
+            <Download className="size-5 text-cyan-400" aria-hidden /> Download Resume
           </button>
         </div>
       </div>

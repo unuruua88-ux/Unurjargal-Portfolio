@@ -1,19 +1,40 @@
 "use client";
 
+import emailjs from "@emailjs/browser";
 import { Send } from "lucide-react";
-import type { FormEvent } from "react";
-import { contactInfo, personalInfo } from "@config/portfolio-config";
+import { useState, type FormEvent } from "react";
+import { contactInfo, emailConfig, personalInfo } from "@config/portfolio-config";
 
 const field = "mt-1 w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2.5 text-white placeholder:text-gray-500";
 
 export default function Contact() {
-  // Одоогоор хэрэглэгчийн имэйл програмыг нээнэ. 9.3.2 хичээлээр EmailJS холбоно.
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  // Public Key байхгүй үед хэрэглэгчийн имэйл програмыг нээнэ
+  const openMailApp = (form: HTMLFormElement) => {
+    const data = new FormData(form);
     const subject = encodeURIComponent(String(data.get("subject")));
     const body = encodeURIComponent(`${data.get("message")}\n\n${data.get("name")}\n${data.get("email")}`);
     window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
+  };
+
+  // EmailJS ашиглан имэйл илгээх / Send email using EmailJS
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!emailConfig.publicKey) return openMailApp(form);
+
+    setStatus("sending");
+    try {
+      await emailjs.sendForm(emailConfig.serviceId, emailConfig.templateId, form, {
+        publicKey: emailConfig.publicKey,
+      });
+      form.reset();
+      setStatus("sent");
+    } catch (error) {
+      console.error("EmailJS:", error);
+      setStatus("error");
+    }
   };
 
   return (
@@ -45,9 +66,15 @@ export default function Contact() {
           </div>
           <label className="block text-sm">Subject<input name="subject" required placeholder="Project Inquiry" className={field} /></label>
           <label className="block text-sm">Message<textarea name="message" required rows={5} placeholder="I'd like to discuss a project..." className={field} /></label>
-          <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-lg bg-white py-3 font-semibold text-black transition hover:bg-gray-200">
-            Send Message <Send className="size-4" aria-hidden />
+          <button type="submit" disabled={status === "sending"} className="flex w-full items-center justify-center gap-2 rounded-lg bg-white py-3 font-semibold text-black transition hover:bg-gray-200 disabled:opacity-60">
+            {status === "sending" ? "Sending..." : "Send Message"} <Send className="size-4" aria-hidden />
           </button>
+          <p role="status" className="text-sm">
+            {status === "sent" && <span className="text-green-400">Message sent. Thank you, I&apos;ll get back to you soon.</span>}
+            {status === "error" && (
+              <span className="text-red-400">Your message was not sent. Please email me at {personalInfo.email}.</span>
+            )}
+          </p>
         </form>
       </div>
     </section>
